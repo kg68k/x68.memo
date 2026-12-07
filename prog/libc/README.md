@@ -93,6 +93,10 @@ XC iocslib.h struct TLINEPTR
   * ただし、`errno = EINTR;`として-1を返す仕様に変更すべき。
 * `usleep()`の引数を`useconds_t`型にする。
 
+### spawn系関数
+* 子プロセスに渡す環境変数領域に余白がないため、子プロセスが`DOS _SETENV`で変数を追加しようとすると失敗する。
+  * 大域変数(例えば`_envmargin`)で余白を指定できるようにする。
+
 ### spawnv()、spawnve()、spawnvp()
 * 第3引数と第4引数の`char*`にconstが付いていない。以下のようにする。
   ```c
