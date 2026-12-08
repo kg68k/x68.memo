@@ -314,6 +314,7 @@ __attribute__((__error__("msg"))) static inline IJUMP(void* _addr);
 * `_spawn()`でコマンドラインが256バイト以上かつ実行ファイルがHUPAIR準拠でない場合の強制実行、インダイレクト実行(環境変数 `HUGEARG`)
 * `_dos_link()`、`_dos_unlink()`
 * GCCの`-mshort`オプションへの対応。
+* include/sys/wait.h: `union wait`
 
 
 ## 近代的なGCCでビルドする
