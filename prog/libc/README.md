@@ -65,6 +65,7 @@ XC iocslib.h struct TLINEPTR
 ### opendir()
 * `opendir("")`をエラーにする(WSL2/Ubuntuではエラーになっている)。
 * その他機能テスト用のマクロを定義するなど、direntの仕様を改善する。
+* `realloc (dirp->dp, ...)`でエラーになると直ちに`return 0;`するため、`dirp->dp`と`dirp`がメモリリークする。
 
 ### readdir()
 * `d_reclen`メンバーが`d_namlen`と同じ値になっているので、レコード(`struct dirent`)の大きさにする。
@@ -102,6 +103,9 @@ XC iocslib.h struct TLINEPTR
   ```c
   int spawnv (int _mode, const char* _path, const char* const _argv[]);
   ```
+
+### _spawn()
+* `realloc (cmdline, ...)`でエラーになると直ちに`RETURN (-1);`するため、`cmdline`がメモリリークする。
 
 ### putenv()
 * 既存の同名環境変数を上書きする際に`strdup (string)`がエラーになると、`environ`配列から参照されている元の変数のメモリが解放されてしまう。
@@ -172,6 +176,12 @@ XC iocslib.h struct TLINEPTR
   };
   ```
 * `_iocs_ontime()`をIOCSに合わせて構造体を返す仕様に変更するという選択もあるが、互換性を考えてintのままにする。
+
+### libprof.a: \_\_bb_init_func()
+* `realloc (_blbuf, ...)`でエラーになると`_blbuf`がメモリリークする。直後に終了するので動作に影響はない。
+
+### libprof.a: \_\_ftime_start()
+* `realloc (_fpbuf, ...)`でエラーになると`_fpbuf`がメモリリークする。直後に終了するので動作に影響はない。
 
 
 ## 機能の追加改善
